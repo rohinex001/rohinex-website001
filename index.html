@@ -688,26 +688,77 @@
 
     // Tech Stack Tabs Data
     const techData = {
-      frontend: ['React.js', 'Next.js', 'TypeScript', 'Vue.js', 'Tailwind CSS', 'Flutter'],
-      backend: ['Node.js', 'Python', 'Go', 'Java', 'FastAPI', '.NET Core'],
-      cloud: ['AWS', 'Google Cloud', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions'],
-      database: ['PostgreSQL', 'MongoDB', 'Redis', 'Supabase', 'MySQL', 'DynamoDB'],
-      ai: ['PyTorch', 'TensorFlow', 'OpenAI API', 'LangChain', 'Hugging Face', 'Scikit-learn']
+      frontend: [
+        { name: 'React.js', logo: 'react', short: 'Re' },
+        { name: 'Next.js', logo: 'nextdotjs', short: 'Nx' },
+        { name: 'TypeScript', logo: 'typescript', short: 'TS' },
+        { name: 'Vue.js', logo: 'vuedotjs', short: 'Vu' },
+        { name: 'Tailwind CSS', logo: 'tailwindcss', short: 'Tw' },
+        { name: 'Flutter', logo: 'flutter', short: 'Fl' }
+      ],
+      backend: [
+        { name: 'Node.js', logo: 'nodedotjs', short: 'No' },
+        { name: 'Python', logo: 'python', short: 'Py' },
+        { name: 'Go', logo: 'go', short: 'Go' },
+        { name: 'Java', logo: 'openjdk', short: 'Ja' },
+        { name: 'FastAPI', logo: 'fastapi', short: 'Fa' },
+        { name: '.NET', logo: 'dotnet', short: '.N' }
+      ],
+      cloud: [
+        { name: 'AWS', logo: 'amazonaws', short: 'AWS' },
+        { name: 'Google Cloud', logo: 'googlecloud', short: 'GC' },
+        { name: 'Docker', logo: 'docker', short: 'Do' },
+        { name: 'Kubernetes', logo: 'kubernetes', short: 'Ku' },
+        { name: 'Terraform', logo: 'terraform', short: 'Tf' },
+        { name: 'GitHub Actions', logo: 'githubactions', short: 'GH' },
+        { name: 'Jenkins', logo: 'jenkins', short: 'Je' },
+        { name: 'Ansible', logo: 'ansible', short: 'An' },
+        { name: 'Prometheus', logo: 'prometheus', short: 'Pr' },
+        { name: 'Grafana', logo: 'grafana', short: 'Gr' },
+        { name: 'Azure', logo: 'microsoftazure', short: 'Az' },
+        { name: 'Helm', logo: 'helm', short: 'He' }
+      ],
+      database: [
+        { name: 'PostgreSQL', logo: 'postgresql', short: 'Pg' },
+        { name: 'MongoDB', logo: 'mongodb', short: 'Mo' },
+        { name: 'Redis', logo: 'redis', short: 'Re' },
+        { name: 'Supabase', logo: 'supabase', short: 'Su' },
+        { name: 'MySQL', logo: 'mysql', short: 'My' },
+        { name: 'Amazon DynamoDB', logo: 'amazondynamodb', short: 'Dy' }
+      ],
+      ai: [
+        { name: 'PyTorch', logo: 'pytorch', short: 'Pt' },
+        { name: 'TensorFlow', logo: 'tensorflow', short: 'Tf' },
+        { name: 'OpenAI', logo: 'openai', short: 'AI' },
+        { name: 'LangChain', logo: 'langchain', short: 'Lc' },
+        { name: 'Hugging Face', logo: 'huggingface', short: 'Hf' },
+        { name: ' scikit-learn', logo: 'scikitlearn', short: 'Sk' }
+      ]
     };
 
     function showTech(category, btnEl) {
       const grid = document.getElementById('techGrid');
       grid.innerHTML = techData[category].map(item => `
-        <div class="glass-card rounded-xl py-4 px-3 text-sm font-semibold text-slate-200 border border-white/10">
-          ${item}
+        <div class="glass-card tech-logo-card rounded-xl min-h-[142px] flex flex-col items-center justify-center gap-3 p-4 text-sm font-semibold text-slate-200 border border-white/10 hover:border-cyan-400/40 hover:-translate-y-1 transition-all duration-200">
+          <div class="tech-logo-wrap w-14 h-14 rounded-xl bg-white flex items-center justify-center p-2.5 shadow-lg">
+            <img
+              src="https://cdn.simpleicons.org/${item.logo}"
+              alt="${item.name} logo"
+              class="w-full h-full object-contain"
+              loading="lazy"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="tech-logo-fallback hidden w-full h-full items-center justify-center rounded-lg bg-slate-800 text-cyan-300 font-bold text-lg">${item.short}</span>
+          </div>
+          <span class="text-center leading-snug">${item.name.trim()}</span>
         </div>
       `).join('');
 
       document.querySelectorAll('.tech-tab').forEach(tab => {
-        tab.className = 'tech-tab px-4 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white';
+        tab.className = 'tech-tab px-4 py-2 rounded-lg text-sm font-medium text-slate-400 hover:text-white transition';
       });
       if (btnEl) {
-        btnEl.className = 'tech-tab px-4 py-2 rounded-lg text-sm font-medium bg-cyan-500/20 text-cyan-400';
+        btnEl.className = 'tech-tab px-4 py-2 rounded-lg text-sm font-medium bg-cyan-500/20 text-cyan-400 transition';
       }
     }
 
